@@ -1,0 +1,112 @@
+{
+  "type": "contest",
+  "name": "Rocky Mountain Regional 2024",
+  "platform": "Other",
+  "date": "2026-10-22",
+  "problems": [
+    {
+      "id": "A",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "B",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "C",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "D",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "E",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "F",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "G",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "H",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "I",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "J",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "K",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "L",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    },
+    {
+      "id": "M",
+      "label": "",
+      "status": "todo",
+      "timeSpentMs": 0,
+      "activeApproach": null,
+      "approaches": []
+    }
+  ]
+}

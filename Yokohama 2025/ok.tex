@@ -1,0 +1,233 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- KHAI BÁO CÁC GÓI CƠ BẢN ---
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+% --- CẤU HÌNH WATERMARK ---
+\usepackage{draftwatermark}
+\SetWatermarkText{TrieIsMeeeeeeee} 
+\SetWatermarkScale{0.5}          
+\SetWatermarkColor[gray]{0.95}    
+\SetWatermarkAngle{40}           
+
+% --- CẤU HÌNH KHOẢNG CÁCH VÀ ĐOẠN VĂN ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\begin{document}
+
+% ==========================================
+% BÀI 1: CỔ THƯ VÀ NHỮNG LỜI SẤM TRUYỀN
+% ==========================================
+\section*{BÀI 1: CỔ THƯ VÀ NHỮNG LỜI SẤM TRUYỀN}
+\textbf{Tên file:} \texttt{ANCIENT.*} \\
+\textbf{Giới hạn:} 1.5 giây | 512 MB
+
+\textbf{Bối cảnh:} \\
+Trong một chuyến thám hiểm tại di tích của Vương quốc cổ đại V, các nhà khảo cổ học đã khai quật được $N$ mảnh vỡ của một cuốn cổ thư. Mỗi mảnh vỡ chứa một chuỗi các ký tự la-tinh in thường. Theo truyền thuyết, Vương quốc V tôn thờ sự đối xứng. Những văn bản mang sức mạnh ma thuật — được gọi là "lời sấm truyền" — luôn là những chuỗi đối xứng (Palindrome).
+
+Tuy nhiên, không phải chuỗi đối xứng nào cũng mang sức mạnh. Một lời sấm truyền được coi là "cổ ngữ đích thực" nếu nó xuất hiện dưới dạng chuỗi con (substring) trong ít nhất $K$ mảnh vỡ khác nhau. Việc tìm ra số lượng các cổ ngữ đích thực sẽ giúp các nhà ngôn ngữ học giải mã được bí ẩn về sự sụp đổ của vương quốc này.
+
+\textbf{Đề bài:} \\
+Cho $N$ chuỗi ký tự $S_1, S_2, \dots, S_N$ đại diện cho các mảnh vỡ, và một số nguyên dương $K$. Hai cổ ngữ đích thực được xem là khác nhau nếu cấu tạo chuỗi ký tự của chúng khác nhau (không quan tâm đến vị trí xuất hiện).
+
+Hãy đếm số lượng các "cổ ngữ đích thực" phân biệt.
+
+\textbf{Đầu vào:}
+\begin{itemize}[itemsep=0.1em]
+    \item Dòng đầu tiên chứa hai số nguyên $N$ và $K$ ($1 \le K \le N \le 10^5$).
+    \item $N$ dòng tiếp theo, dòng thứ $i$ chứa chuỗi $S_i$ chỉ gồm các ký tự la-tinh in thường.
+    \item Đảm bảo tổng độ dài của tất cả các chuỗi $S_i$ không vượt quá $3 \times 10^5$.
+\end{itemize}
+
+\textbf{Đầu ra:}
+\begin{itemize}[itemsep=0.1em]
+    \item Một số nguyên duy nhất là số lượng "cổ ngữ đích thực" phân biệt.
+\end{itemize}
+
+\textbf{Subtasks:}
+\begin{itemize}[itemsep=0.1em]
+    \item \textbf{Subtask 1 (20\%):} Tổng độ dài các chuỗi $\le 2000$.
+    \item \textbf{Subtask 2 (30\%):} $K = 1$.
+    \item \textbf{Subtask 3 (50\%):} Không có ràng buộc gì thêm.
+\end{itemize}
+
+\textbf{Ví dụ:}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{ANCIENT.INP} & \textbf{ANCIENT.OUT} \\
+\hline
+\texttt{3 2} \newline
+\texttt{ababa} \newline
+\texttt{babb} \newline
+\texttt{abac} &
+\texttt{4} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{Giải thích:}
+\begin{itemize}[itemsep=0.1em]
+    \item Có 3 mảnh vỡ, ta cần tìm các chuỗi đối xứng xuất hiện trong ít nhất $K = 2$ mảnh vỡ.
+    \item Các chuỗi con đối xứng của mảnh 1 (\texttt{ababa}): \texttt{a, b, aba, bab, ababa}.
+    \item Các chuỗi con đối xứng của mảnh 2 (\texttt{babb}): \texttt{b, a, bb, bab}.
+    \item Các chuỗi con đối xứng của mảnh 3 (\texttt{abac}): \texttt{a, b, aba, c}.
+    \item Các chuỗi đối xứng xuất hiện ở $\ge 2$ mảnh vỡ là:
+    \begin{itemize}
+        \item \texttt{a} (xuất hiện ở cả 3 mảnh)
+        \item \texttt{b} (xuất hiện ở cả 3 mảnh)
+        \item \texttt{aba} (xuất hiện ở mảnh 1 và mảnh 3)
+        \item \texttt{bab} (xuất hiện ở mảnh 1 và mảnh 2)
+    \end{itemize}
+    \item Có tổng cộng 4 "cổ ngữ đích thực". (Chuỗi \texttt{ababa, bb, c} bị loại vì chỉ xuất hiện ở 1 mảnh).
+\end{itemize}
+
+\newpage
+% ==========================================
+% BÀI 2: TRẠM KIỂM SOÁT ĐIỆN NĂNG
+% ==========================================
+\section*{BÀI 2: TRẠM KIỂM SOÁT ĐIỆN NĂNG}
+\textbf{Tên file:} \texttt{ENERGY.*} \\
+\textbf{Giới hạn:} 2.5 giây | 512 MB
+
+\textbf{Bối cảnh:} \\
+Tại một thành phố thông minh trực thuộc tổng công ty công nghệ E, hệ thống truyền tải điện năng được thiết kế dưới dạng một cấu trúc Cây gồm $N$ trạm trung chuyển và $N-1$ đường cáp ngầm hai chiều.
+
+Lưới điện thường xuyên phải tiếp nhận các "giao thức" truyền tải. Mỗi khi có một gói điện năng được truyền từ trạm $u$ đến trạm $v$ (đi theo đường đi ngắn nhất), một giao thức mới sẽ được thiết lập và ghi nhận tại tất cả các trạm nằm trên đường đi đó. Đặc tính vật lý của mỗi giao thức được biểu diễn bằng một hàm hao mòn năng lượng tuyến tính $f(x) = A \cdot x + B$ (với $x$ là cường độ dòng điện đi qua).
+
+Tại một thời điểm bất kỳ, ban quản lý muốn đánh giá hiệu suất của một trạm cụ thể. Họ sẽ chọn một trạm $u$ và giả lập cấp một cường độ dòng điện $x$ đi qua trạm này. Hệ thống cần tìm ra mức hao hụt nhỏ nhất trong số tất cả các giao thức từng được ghi nhận tại trạm $u$.
+
+\textbf{Đề bài:} \\
+Cho cấu trúc cây gồm $N$ đỉnh (ban đầu chưa có giao thức nào được ghi nhận ở bất kỳ trạm nào). Có $Q$ truy vấn thuộc 2 loại:
+\begin{itemize}[itemsep=0.1em]
+    \item \texttt{1 u v A B}: Một giao thức với hàm hao mòn $f(x) = A \cdot x + B$ được ghi nhận thêm vào tất cả các đỉnh nằm trên đường đi đơn từ $u$ đến $v$.
+    \item \texttt{2 u x}: Xét tất cả các giao thức đã từng được ghi nhận tại đỉnh $u$, hãy tìm giá trị nhỏ nhất của $f(x)$. Nếu đỉnh $u$ chưa ghi nhận bất kỳ giao thức nào, in ra \texttt{NO}.
+\end{itemize}
+
+\textbf{Đầu vào:}
+\begin{itemize}[itemsep=0.1em]
+    \item Dòng đầu chứa hai số nguyên $N$ và $Q$ ($1 \le N, Q \le 10^5$).
+    \item $N-1$ dòng tiếp theo, mỗi dòng chứa hai số $u, v$ mô tả một đường cáp ngầm kết nối 2 trạm.
+    \item $Q$ dòng tiếp theo, mỗi dòng bắt đầu bằng loại truy vấn (1 hoặc 2).
+    \begin{itemize}
+        \item Nếu là loại 1, tiếp theo là 4 số $u, v, A, B$ ($|A| \le 10^5, |B| \le 10^{12}$).
+        \item Nếu là loại 2, tiếp theo là 2 số $u, x$ ($|x| \le 10^5$).
+    \end{itemize}
+\end{itemize}
+
+\textbf{Đầu ra:}
+\begin{itemize}[itemsep=0.1em]
+    \item Với mỗi truy vấn loại 2, in ra mức hao hụt nhỏ nhất (hoặc \texttt{NO}) trên một dòng.
+\end{itemize}
+
+\textbf{Subtasks:}
+\begin{itemize}[itemsep=0.1em]
+    \item \textbf{Subtask 1 (15\%):} $N, Q \le 5000$.
+    \item \textbf{Subtask 2 (25\%):} Đồ thị là một đường thẳng (bậc các đỉnh $\le 2$).
+    \item \textbf{Subtask 3 (60\%):} Không có ràng buộc gì thêm.
+\end{itemize}
+
+\textbf{Ví dụ:}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{ENERGY.INP} & \textbf{ENERGY.OUT} \\
+\hline
+\texttt{4 4} \newline
+\texttt{1 2} \newline
+\texttt{2 3} \newline
+\texttt{3 4} \newline
+\texttt{1 1 3 2 5} \newline
+\texttt{2 2 3} \newline
+\texttt{1 2 4 -1 10} \newline
+\texttt{2 3 3} &
+\texttt{11} \newline
+\texttt{7} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{Giải thích:}
+\begin{itemize}[itemsep=0.1em]
+    \item Cây là một đường thẳng: 1 - 2 - 3 - 4.
+    \item \textbf{Truy vấn 1} (\texttt{1 1 3 2 5}): Ghi nhận hàm $f_1(x) = 2x + 5$ cho các trạm trên đường đi từ 1 đến 3 (gồm trạm 1, 2, 3).
+    \item \textbf{Truy vấn 2} (\texttt{2 2 3}): Tại trạm 2 với $x = 3$. Trạm 2 hiện chỉ có hàm $f_1$. Mức hao hụt: $f_1(3) = 2 \times 3 + 5 = 11$. \textbf{In ra 11.}
+    \item \textbf{Truy vấn 3} (\texttt{1 2 4 -1 10}): Ghi nhận hàm $f_2(x) = -x + 10$ cho các trạm trên đường đi từ 2 đến 4 (gồm trạm 2, 3, 4).
+    \item \textbf{Truy vấn 4} (\texttt{2 3 3}): Tại trạm 3 với $x = 3$. Trạm 3 hiện có cả hai hàm $f_1$ và $f_2$.
+    \begin{itemize}
+        \item $f_1(3) = 11$
+        \item $f_2(3) = -3 + 10 = 7$
+    \end{itemize}
+    Mức hao hụt nhỏ nhất là $\min(11, 7) = 7$. \textbf{In ra 7.}
+\end{itemize}
+
+\newpage
+% ==========================================
+% BÀI 3: CỤM SỰ KIỆN CHIẾN THUẬT
+% ==========================================
+\section*{BÀI 3: CỤM SỰ KIỆN CHIẾN THUẬT}
+\textbf{Tên file:} \texttt{EVENTS.*} \\
+\textbf{Giới hạn:} 3.0 giây | 512 MB
+
+\textbf{Bối cảnh:} \\
+Một Game Studio đang lên kế hoạch ra mắt chuỗi sự kiện Mùa Hè. Có tổng cộng $N$ sự kiện nhỏ được đánh số từ $1$ đến $N$ theo thứ tự thời gian. Mỗi sự kiện $i$ thu hút một tệp người chơi có mức "Điểm kỹ năng" (Skill Rating - SR) trung bình là $A_i$.
+
+Để chiến dịch marketing đạt hiệu quả cao, đạo diễn dự án quyết định chia $N$ sự kiện này thành đúng $K$ "Giai đoạn" liên tiếp (mỗi giai đoạn chứa một hoặc nhiều sự kiện liên tiếp nhau, và mỗi sự kiện thuộc đúng 1 giai đoạn).
+
+Tuy nhiên, nếu trong cùng một Giai đoạn mà có những người chơi kỹ năng quá cao tham gia trước, rồi mới đến những người chơi kỹ năng thấp tham gia sau, hệ thống ghép trận sẽ sinh ra hiện tượng "cày thuê" hoặc "bắt nạt ma mới". Người ta định nghĩa Độ chênh lệch của một Giai đoạn (gồm các sự kiện từ $L$ đến $R$) là số lượng các cặp sự kiện $(i, j)$ sao cho $L \le i < j \le R$ nhưng $A_i > A_j$. (Nói cách khác, đó là số lượng cặp nghịch thế - inversions - trong đoạn $[L, R]$).
+
+\textbf{Đề bài:} \\
+Cho dãy số $A$ gồm $N$ phần tử và số nguyên $K$. Hãy chia dãy $A$ thành đúng $K$ đoạn liên tiếp khác rỗng sao cho Tổng Độ chênh lệch của cả $K$ đoạn là nhỏ nhất có thể.
+
+\textbf{Đầu vào:}
+\begin{itemize}[itemsep=0.1em]
+    \item Dòng đầu chứa $N$ và $K$ ($1 \le K \le \min(N, 50)$, $1 \le N \le 40000$).
+    \item Dòng thứ hai chứa $N$ số nguyên $A_1, A_2, \dots, A_N$ ($1 \le A_i \le 10^9$).
+\end{itemize}
+
+\textbf{Đầu ra:}
+\begin{itemize}[itemsep=0.1em]
+    \item Một số nguyên duy nhất là tổng độ chênh lệch nhỏ nhất đạt được.
+\end{itemize}
+
+\textbf{Subtasks:}
+\begin{itemize}[itemsep=0.1em]
+    \item \textbf{Subtask 1 (20\%):} $N \le 400$.
+    \item \textbf{Subtask 2 (30\%):} $N \le 5000$.
+    \item \textbf{Subtask 3 (50\%):} $N \le 40000$.
+\end{itemize}
+
+\textbf{Ví dụ:}
+\begin{center}
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{EVENTS.INP} & \textbf{EVENTS.OUT} \\
+\hline
+\texttt{6 2} \newline
+\texttt{3 1 2 5 4 6} &
+\texttt{1} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\textbf{Giải thích:}
+\begin{itemize}[itemsep=0.1em]
+    \item Ta có $N = 6, K = 2$, dãy SR: $[3, 1, 2, 5, 4, 6]$. Cần chia thành 2 đoạn để tổng nghịch thế (inversions) nhỏ nhất.
+    \item Cách chia tối ưu nhất là: Đoạn 1 gồm $[3]$ và Đoạn 2 gồm $[1, 2, 5, 4, 6]$.
+    \begin{itemize}
+        \item Đoạn 1 $[3]$: Có 1 phần tử nên số nghịch thế = $0$.
+        \item Đoạn 2 $[1, 2, 5, 4, 6]$: Có duy nhất 1 cặp nghịch thế là $(5, 4)$ vì $5 > 4$ và nằm trước $4$.
+    \end{itemize}
+    \item Tổng độ chênh lệch: $0 + 1 = 1$.
+    \item (\textit{Lưu ý:} Nếu chia thành $[3, 1]$ và $[2, 5, 4, 6]$, đoạn 1 có nghịch thế $(3, 1)$, đoạn 2 có nghịch thế $(5, 4)$, tổng chi phí sẽ là $1 + 1 = 2$, không tối ưu bằng).
+\end{itemize}
+
+\end{document}
