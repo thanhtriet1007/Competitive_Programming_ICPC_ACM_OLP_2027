@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <!-- Typing SVG Header -->
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Competitive+Programming;Codeforces+%26+LeetCode+Solutions;100%25+Self-Solved+%E2%80%A2+No+AI" alt="Typing SVG" />
